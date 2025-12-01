@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Page</title>
+  <link rel="stylesheet" href="style.css" type="text/css"/>
+</head>
+<body>
+
+  <!-- 첫 화면 -->
+  <button id="myPageBtn">My page</button>
+
+  <!-- 수업 정보 화면 -->
+  <div id="infoPage">
+    <h2>25-2학기 수업 정보</h2>
+
+    <div class="section">
+      <div class="label">전공 수업</div>
+      <div class="content-box">
+        <textarea
+          id="majorText"
+          placeholder="1. 법학입문 / 월, 목 3교시 / 12/17일 기말고사"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">교양 수업</div>
+      <div class="content-box">
+        <textarea
+          id="liberalText"
+          placeholder="1. 기독교의 이해 / 화, 금 2교시 / 12/13일 기말고사"
+        ></textarea>
+      </div>
+    </div>
+
+    <button id="saveBtn">저장하기</button>
+    <button id="clearBtn">삭제하기</button>
+    <button id="backBtn">뒤로가기</button>
+  </div>
+
+  <script>
+
+    // 변수에 지정시키기.
+    const myPageBtn    = document.getElementById('myPageBtn');
+    const infoPage     = document.getElementById('infoPage');
+    const backBtn      = document.getElementById('backBtn');
+    const saveBtn      = document.getElementById('saveBtn');
+    const clearBtn     = document.getElementById('clearBtn');
+    const majorText    = document.getElementById('majorText');
+    const liberalText  = document.getElementById('liberalText');
+
+    // 화면 전환 
+    myPageBtn.addEventListener('click', () => {
+      myPageBtn.style.display = 'none'; //사리지고
+      infoPage.style.display = 'block'; //차지
+    });
+
+    backBtn.addEventListener('click', () => {
+      infoPage.style.display = 'none'; //사라지고 
+      myPageBtn.style.display = 'inline-block'; //차지
+    });
+
+    // 저장하기
+    saveBtn.addEventListener('click', () => {
+      localStorage.setItem('majorLines', majorText.value); //value를 사용하여 저장하기
+      localStorage.setItem('liberalLines', liberalText.value);
+      alert('저장되었습니다!');
+    });
+
+    // 삭제하기(현재 화면 내용 + localStorage 값 모두 삭제)
+    clearBtn.addEventListener('click', () => {
+      majorText.value = '';
+      liberalText.value = '';
+      localStorage.removeItem('majorLines'); //removeitem으로 삭제시키기.
+      localStorage.removeItem('liberalLines');
+      alert('삭제되었습니다!');
+    });
+
+    // 페이지 열릴 때 저장된 내용 불러오기
+    window.addEventListener('load', () => {
+      const savedMajorLines = localStorage.getItem('majorLines'); //localstorage사용
+      const savedLiberalLines = localStorage.getItem('liberalLines');
+
+      if (savedMajorLines) {
+        majorText.value = savedMajorLines; //매개변수로 majorText의 value값을 savedMajorLines로 저장.
+      }
+      if (savedLiberalLines) {
+        liberalText.value = savedLiberalLines;
+      }
+    });
+  </script>
+
+</body>
+</html>

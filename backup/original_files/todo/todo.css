@@ -1,0 +1,160 @@
+/* 1. 색상 변수 */
+:root {
+    --bg-color: #F8FAFC;      /* 전체 배경 */
+    --col-bg: #FFFFFF;        /* 요일 기둥 배경 */
+    --header-bg: #D9EAFD;     /* 요일 제목 배경 (포인트) */
+    --btn-color: #BCCCDC;     /* 버튼 색 */
+    --text-color: #9AA6B2;    /* 글자 색 */
+}
+
+/* 2. 전체 설정 */
+body {
+    background-color: var(--bg-color);
+    font-family: 'Noto Sans KR', sans-serif;
+    margin: 0;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box; /* 패딩이 너비에 포함되도록 */
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* 3. 가로 배치 핵심 (Flexbox) */
+.week-container {
+    display: flex;         /* 가로로 나열 */
+    justify-content: space-between; /* 간격 균등 분배 */
+    gap: 15px;             /* 기둥 사이 간격 */
+    overflow-x: auto;      /* 화면이 작으면 가로 스크롤 */
+}
+
+/* 각 요일 기둥 스타일 */
+.day-column {
+    background-color: var(--col-bg);
+    flex: 1;               /* 너비를 똑같이 나눠가짐 */
+    min-width: 130px;      /* 최소 너비 확보 */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding-bottom: 20px;
+    min-height: 400px;     /* 최소 높이 */
+}
+
+/* 요일 헤더 (요일이름 + 추가버튼) */
+.day-header {
+    background-color: var(--header-bg);
+    padding: 15px;
+    border-radius: 12px 12px 0 0; /* 위쪽만 둥글게 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #555;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* 추가 버튼 (+) */
+.add-btn {
+    background-color: white;
+    color: var(--text-color);
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background-color: var(--btn-color);
+    color: white;
+}
+
+/* 리스트 스타일 */
+ul {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+.todo-item {
+    background-color: #F0F4F8;
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    word-break: break-all; /* 긴 단어 줄바꿈 */
+    transition: 0.3s;
+}
+
+/* 체크박스와 텍스트를 감싸는 영역 */
+.content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* 체크박스와 글자 사이 간격 */
+}
+
+/* 체크박스 크기 조절 */
+.todo-check {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+/* 완료된 상태 (.done 클래스) 스타일 */
+/* Javascript 09.pdf classList 활용 */
+.todo-item.done {
+    background-color: #eee; /* 배경 회색으로 */
+    color: #bbb;            /* 글자색 흐리게 */
+}
+
+/* 삭제(X) 버튼 */
+.delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.delete-btn:hover {
+    color: #ff6b6b;
+}
+
+/* 버튼들을 묶어주는 상자 (가로 정렬 + 간격) */
+.btn-group {
+    display: flex;
+    gap: 5px; /* 버튼 사이 간격 */
+}
+
+/* 빼기 버튼 (-) 스타일 */
+.remove-all-btn {
+    background-color: white;
+    color: #ff6b6b; /* 빨간색 계열 */
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.remove-all-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+}

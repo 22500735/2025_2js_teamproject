@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>나의 학습 플래너</title>
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+       
+        .menu-box { display: flex; flex-direction: column; gap: 15px; }
+        .menu-btn { 
+            text-decoration: none; 
+            background: #007bff; 
+            color: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            text-align: center;
+            font-weight: bold;
+        }
+        .menu-btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 이번 학기 시간표</h1>
+        <p>공부할 과목을 선택하세요</p>
+        
+        <div class="menu-box">
+            <a href="subject.html?code=js" class="menu-btn">자바스크립트</a>
+            <a href="subject.html?code=eng" class="menu-btn">English Foundation</a>
+            <a href="subject.html?code=Chinese" class="menu-btn">중국어1</a>
+            <a href="subject.html?code=math" class="menu-btn">Calculus1</a>
+            <a href="subject.html?code=major" class="menu-btn">경영학 입문</a>
+            <a href="subject.html?code=major2" class="menu-btn">심리학개론</a>
+            
+        </div>
+    </div>
+</body>
+</html>
+
+<body>
+
+    <div class="container">
+        <h1 id="subject-title"></h1> 
+        <p id="subject-prof"></p>
+
+        <div class="input-box">
+            <input type="text" id="todo-input" placeholder="할 일을 입력하세요">
+            <button id="add-btn">추가</button>
+        </div>
+
+        <ul id="todo-list">
+        </ul>
+        
+        <a href="index.html" style="display:block; margin-top:20px; text-align:center; color:#888; text-decoration:none;">⬅ 뒤로 가기</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

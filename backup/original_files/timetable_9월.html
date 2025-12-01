@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CampusPlan</title>
+        <link rel="stylesheet" href="timetable.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <body>
+        <div id="header">
+        <div id="wrap">
+        <h4 class="month"><a href="timetable_1월.html"> 01 </a></h4>
+        <h4 class="month"><a href="timetable_2월.html"> 02 </a></h4>
+        <h4 class="month"><a href="timetable_3월.html"> 03 </a></h4>
+        <h4 class="month"><a href="timetable_4월.html"> 04 </a></h4>
+        <h4 class="month"><a href="timetable_5월.html"> 05 </a></h4>
+        <h4 class="month"><a href="timetable_6월.html"> 06 </a></h4>
+        <h4 class="month"><a href="timetable_7월.html"> 07 </a></h4>
+        <h4 class="month"><a href="timetable_8월.html"> 08 </a></h4>
+        <h4 class="month" style="background-color: rgb(213, 248, 246); border-radius: 15px;"><a href="timetable_9월.html"> 09 </a></h4>
+        <h4 class="month"><a href="timetable_10월.html"> 10 </a></h4>
+        <h4 class="month"><a href="timetable_11월.html"> 11 </a></h4>
+        <h4 class="month"><a href="timetable_12월.html"> 12 </a></h4>
+        </div>
+        <h1 class="year">2026</h1>
+        </div>
+        <hr>
+        <button onclick="createTable()">새로운 주</button>
+        <div id="timeTable"></div>
+        <script>
+            function createTable() {
+                let days=["일", "월", "화", "수", "목", "금", "토"];
+                let base='<table id="wkTable"> <thead><tr><th class="marginCell"></th>';
+                    for(let i=0; i<days.length; i++){
+                        if(i==0){
+                            base+=`<th class="sun" colspan="6">${days[i]} / <input type="text"></th>`;
+                        } else if(i==6){
+                            base+=`<th class="sat" colspan="6">${days[i]} / <input type="text"></th>`
+                        } else {
+                        base+=`<th class="wkday" colspan="6">${days[i]} / <input type="text"></th>`;
+                        }
+                    };
+                    base+='</tr></thead><tbody>';
+                    for(let j=0; j<=23; j++){
+                        if(j<12 && j!=0){
+                            base+=`<tr><td class="time">AM${j}</td>`;
+                            for(let k=0; k<=41; k++){
+                                base+='<td class="cell" onclick="paintCell(this)"></td>';
+                                }
+                        } else if(j==0){
+                            base+='<td class="time">AM12</td>';
+                            for(let k=0; k<=41; k++){
+                                base+='<td class="cell" onclick="paintCell(this)"></td>';
+                                }
+                        } else if (j>12){
+                            base+=`<tr><td class="time">PM${j-12}</td>`;
+                            for(let k=0; k<=41; k++){
+                                base+='<td class="cell" onclick="paintCell(this)"></td>';
+                            }
+                        } else if(j==12){
+                            base+='<td class="time">PM12</td>';
+                            for(let k=0; k<=41; k++){
+                                base+='<td class="cell" onclick="paintCell(this)"></td>';
+                            }
+                        }
+                        ;
+                        base+='</tr>';
+                    }
+                base+="</tbody></table>";
+                document.getElementById("timeTable").innerHTML+=base;
+            }
+            function paintCell(cell) {
+                if (cell.style.backgroundColor === "") {
+                    cell.style.backgroundColor = "#ffeaa7";
+                } else {
+                    cell.style.backgroundColor = "";
+                }
+            }
+
+        </script>
+    </body> 
+</html>
